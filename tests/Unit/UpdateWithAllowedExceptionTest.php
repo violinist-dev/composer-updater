@@ -15,6 +15,8 @@ class UpdateWithAllowedExceptionTest extends TestCase
     public function testShouldThrow($should)
     {
         $mock_process = $this->createMock(Process::class);
+        $mock_process->method('getOutput')->willReturn('');
+        $mock_process->method('getErrorOutput')->willReturn('');
         $factory = new DummyProcessFactory();
         $factory->setProcess($mock_process);
         $updater = new Updater(__DIR__ . '/../assets/unit/allowed-exception', 'psr/log');
