@@ -9,6 +9,10 @@
          convertWarningsToExceptions="true"
          processIsolation="false"
          stopOnFailure="false">
+    <php>
+        <!-- The fixtures need old package versions with known security advisories, which composer blocks by default. -->
+        <env name="COMPOSER_POLICY_ADVISORIES_BLOCK" value="0" />
+    </php>
     <testsuites>
         <testsuite name="Test Suite">
             <directory>tests/Unit</directory>
